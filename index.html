@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nour Eldin — AI & Data Science Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #18181f;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --accent: #7DF2C2;
+    --accent2: #5BBDFF;
+    --accent3: #FF7EB3;
+    --text: #f0f0f5;
+    --muted: #888899;
+    --card: #13131a;
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:999;
+    opacity:.4;
+  }
+
+  /* NAV */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding: 1.2rem 2.5rem;
+    display:flex; align-items:center; justify-content:space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--accent);
+    letter-spacing: .02em;
+  }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links a {
+    font-size:.85rem; font-weight:500; letter-spacing:.06em;
+    text-transform:uppercase; color:var(--muted);
+    text-decoration:none; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display:flex; align-items:center;
+    padding: 8rem 2.5rem 4rem;
+    position:relative;
+    overflow: hidden;
+  }
+  .hero-glow {
+    position:absolute;
+    width:600px; height:600px;
+    border-radius:50%;
+    background: radial-gradient(circle, rgba(125,242,194,0.08) 0%, transparent 70%);
+    top:-100px; right:-100px;
+    pointer-events:none;
+  }
+  .hero-glow2 {
+    position:absolute;
+    width:400px; height:400px;
+    border-radius:50%;
+    background: radial-gradient(circle, rgba(91,189,255,0.06) 0%, transparent 70%);
+    bottom:0; left:10%;
+    pointer-events:none;
+  }
+  .hero-inner { max-width:900px; position:relative; z-index:1; }
+  .hero-tag {
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:.75rem; color:var(--accent);
+    background: rgba(125,242,194,0.08);
+    border: 1px solid rgba(125,242,194,0.2);
+    border-radius:4px; padding:6px 14px;
+    margin-bottom:1.5rem;
+    animation: fadeUp .8s ease both;
+  }
+  .hero-tag::before { content:'▶'; font-size:8px; }
+  .hero-name {
+    font-family:'DM Serif Display', serif;
+    font-size: clamp(3.5rem, 8vw, 6.5rem);
+    line-height:1.05;
+    letter-spacing:-.02em;
+    animation: fadeUp .8s .1s ease both;
+  }
+  .hero-name em { font-style:italic; color:var(--accent); }
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--muted);
+    max-width:520px;
+    margin-top:1.2rem;
+    animation: fadeUp .8s .2s ease both;
+  }
+  .hero-cta {
+    display:flex; gap:1rem; flex-wrap:wrap;
+    margin-top:2.5rem;
+    animation: fadeUp .8s .3s ease both;
+  }
+  .btn {
+    display:inline-flex; align-items:center; gap:8px;
+    padding: .8rem 1.8rem;
+    border-radius:6px;
+    font-size:.9rem; font-weight:500;
+    text-decoration:none; transition: all .2s;
+    cursor:pointer; border:none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0a0f;
+  }
+  .btn-primary:hover { background:#5DE0A8; transform:translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border2);
+    color: var(--text);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color:var(--accent); transform:translateY(-1px); }
+
+  .hero-stats {
+    display:flex; gap:3rem; flex-wrap:wrap;
+    margin-top:3.5rem;
+    padding-top:2.5rem;
+    border-top:1px solid var(--border);
+    animation: fadeUp .8s .4s ease both;
+  }
+  .stat-num { font-family:'DM Serif Display',serif; font-size:2.2rem; color:var(--accent); }
+  .stat-label { font-size:.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; margin-top:2px; }
+
+  /* SECTIONS */
+  section { padding: 6rem 2.5rem; }
+  .container { max-width:1000px; margin:0 auto; }
+  .section-header { margin-bottom:3rem; }
+  .section-label {
+    font-family:'JetBrains Mono',monospace;
+    font-size:.75rem; color:var(--accent);
+    letter-spacing:.12em; text-transform:uppercase;
+    margin-bottom:.5rem;
+  }
+  .section-title {
+    font-family:'DM Serif Display',serif;
+    font-size:clamp(2rem,4vw,3rem);
+    line-height:1.1;
+  }
+
+  /* ABOUT */
+  #about { background: var(--bg2); }
+  .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+  .about-text p { color:var(--muted); margin-bottom:1rem; font-size:.95rem; }
+  .about-text p strong { color:var(--text); font-weight:500; }
+  .about-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:2rem;
+  }
+  .about-card-item {
+    display:flex; align-items:flex-start; gap:12px;
+    padding:12px 0;
+    border-bottom:1px solid var(--border);
+  }
+  .about-card-item:last-child { border-bottom:none; padding-bottom:0; }
+  .about-card-dot { width:8px; height:8px; border-radius:50%; background:var(--accent); flex-shrink:0; margin-top:8px; }
+  .about-card-label { font-size:.75rem; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+  .about-card-value { font-size:.9rem; font-weight:500; margin-top:1px; }
+
+  /* SKILLS */
+  #skills { background: var(--bg); }
+  .skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
+  .skill-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:1.5rem;
+    transition: border-color .2s, transform .2s;
+    position:relative; overflow:hidden;
+  }
+  .skill-card:hover { border-color:var(--border2); transform:translateY(-3px); }
+  .skill-card::before {
+    content:'';
+    position:absolute; top:0; left:0; right:0; height:2px;
+  }
+  .skill-card:nth-child(1)::before { background: linear-gradient(90deg, var(--accent), transparent); }
+  .skill-card:nth-child(2)::before { background: linear-gradient(90deg, var(--accent2), transparent); }
+  .skill-card:nth-child(3)::before { background: linear-gradient(90deg, var(--accent3), transparent); }
+  .skill-card-icon { font-size:1.4rem; margin-bottom:.8rem; }
+  .skill-card-title { font-weight:500; font-size:.95rem; margin-bottom:.8rem; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; }
+  .tag {
+    font-size:.75rem;
+    font-family:'JetBrains Mono',monospace;
+    background:rgba(255,255,255,0.05);
+    border:1px solid var(--border);
+    color:var(--muted);
+    padding:3px 10px; border-radius:4px;
+    transition: all .15s;
+  }
+  .tag:hover { color:var(--accent); border-color:rgba(125,242,194,0.3); background:rgba(125,242,194,0.05); }
+
+  /* PROJECTS */
+  #projects { background:var(--bg2); }
+  .projects-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:1.5rem; }
+  .project-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:1.5rem;
+    display:flex; flex-direction:column;
+    transition: border-color .2s, transform .2s;
+  }
+  .project-card:hover { border-color:var(--border2); transform:translateY(-3px); }
+  .project-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:.75rem; }
+  .project-icon {
+    width:40px; height:40px; border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.1rem;
+  }
+  .project-icon.data { background:rgba(125,242,194,0.1); }
+  .project-icon.web { background:rgba(91,189,255,0.1); }
+  .project-icon.ai { background:rgba(255,126,179,0.1); }
+  .project-tag {
+    font-size:.7rem; font-family:'JetBrains Mono',monospace;
+    padding:3px 10px; border-radius:20px;
+    border:1px solid var(--border);
+    color:var(--muted);
+  }
+  .project-name { font-weight:500; font-size:1rem; margin-bottom:.4rem; }
+  .project-desc { font-size:.85rem; color:var(--muted); line-height:1.6; flex:1; }
+  .project-footer { margin-top:1.2rem; padding-top:1rem; border-top:1px solid var(--border); }
+  .project-link {
+    font-size:.8rem; font-family:'JetBrains Mono',monospace;
+    color:var(--accent); text-decoration:none;
+    display:inline-flex; align-items:center; gap:6px;
+    transition: gap .2s;
+  }
+  .project-link:hover { gap:10px; }
+
+  /* SERVICES */
+  #services { background:var(--bg); }
+  .services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.5rem; }
+  .service-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:1.8rem 1.5rem;
+    transition: border-color .2s, transform .2s;
+  }
+  .service-card:hover { border-color:var(--border2); transform:translateY(-3px); }
+  .service-num {
+    font-family:'DM Serif Display',serif;
+    font-size:2.5rem; color:var(--border2);
+    margin-bottom:.5rem;
+    display:block;
+  }
+  .service-title { font-weight:500; font-size:1rem; margin-bottom:.6rem; }
+  .service-desc { font-size:.85rem; color:var(--muted); line-height:1.6; }
+
+  /* EXPERIENCE */
+  #experience { background:var(--bg2); }
+  .timeline { position:relative; padding-left:2rem; }
+  .timeline::before {
+    content:''; position:absolute; left:0; top:0; bottom:0;
+    width:1px; background:var(--border);
+  }
+  .timeline-item { position:relative; padding-bottom:2.5rem; }
+  .timeline-dot {
+    position:absolute; left:-2.35rem; top:4px;
+    width:10px; height:10px; border-radius:50%;
+    background:var(--accent); border:2px solid var(--bg2);
+  }
+  .timeline-date { font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--accent); margin-bottom:.3rem; }
+  .timeline-role { font-weight:500; font-size:1rem; }
+  .timeline-company { font-size:.85rem; color:var(--muted); margin-bottom:.6rem; }
+  .timeline-desc { font-size:.85rem; color:var(--muted); }
+  .timeline-desc li { margin-bottom:.3rem; list-style:none; }
+  .timeline-desc li::before { content:'→ '; color:var(--accent); }
+
+  /* CONTACT */
+  #contact { background:var(--bg); }
+  .contact-wrapper {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:3rem;
+    display:grid; grid-template-columns:1fr 1fr; gap:3rem;
+    align-items:center;
+  }
+  .contact-left h2 { font-family:'DM Serif Display',serif; font-size:2.2rem; margin-bottom:1rem; }
+  .contact-left p { color:var(--muted); font-size:.9rem; }
+  .contact-items { display:flex; flex-direction:column; gap:1rem; }
+  .contact-item {
+    display:flex; align-items:center; gap:14px;
+    padding:1rem 1.2rem;
+    background:var(--bg3);
+    border:1px solid var(--border);
+    border-radius:10px;
+    text-decoration:none; color:var(--text);
+    transition: border-color .2s, transform .2s;
+  }
+  .contact-item:hover { border-color:var(--accent); transform:translateX(4px); }
+  .contact-icon {
+    width:38px; height:38px; border-radius:8px;
+    background:rgba(125,242,194,0.1);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--accent); font-size:.95rem; flex-shrink:0;
+  }
+  .contact-label { font-size:.75rem; color:var(--muted); }
+  .contact-value { font-size:.9rem; font-weight:500; }
+
+  /* FOOTER */
+  footer {
+    padding:2rem 2.5rem;
+    border-top:1px solid var(--border);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;
+  }
+  footer p { font-size:.8rem; color:var(--muted); }
+  .footer-logo { font-family:'DM Serif Display',serif; color:var(--accent); font-size:1rem; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(20px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  .reveal { opacity:0; transform:translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width:768px) {
+    nav { padding:1rem 1.5rem; }
+    .nav-links { gap:1.2rem; }
+    section { padding:4rem 1.5rem; }
+    .about-grid { grid-template-columns:1fr; gap:2rem; }
+    .contact-wrapper { grid-template-columns:1fr; gap:2rem; padding:2rem; }
+    .hero { padding:7rem 1.5rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Nour Eldin</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">Available for freelance & collaborations</div>
+    <h1 class="hero-name">Nour<br><em>Eldin</em> Ahmed</h1>
+    <p class="hero-subtitle">AI & Data Science Engineer who turns raw data into actionable insights and builds intelligent software solutions.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View My Work →</a>
+      <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">3.51</div>
+        <div class="stat-label">GPA / 4.0</div>
+      </div>
+      <div>
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Internships</div>
+      </div>
+      <div>
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Projects</div>
+      </div>
+      <div>
+        <div class="stat-num">2026</div>
+        <div class="stat-label">Graduating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="section-header">
+          <p class="section-label">// about me</p>
+          <h2 class="section-title">Building things that matter with data</h2>
+        </div>
+        <p>I'm a final-year Computer Science student at the <strong>Arab Academy for Science, Technology & Maritime Transport</strong>, graduating in July 2026 with a GPA of 3.51/4.0.</p>
+        <p>My work spans data analysis, machine learning, and full-stack development. I've interned at <strong>Arab International Bank</strong>, <strong>NTI</strong>, and <strong>BEDO</strong>, tackling real problems in banking tech, telecom analytics, and AI engineering.</p>
+        <p>Beyond my studies, I serve as <strong>President & Data Analysis Instructor at Quantum AI</strong> — leading workshops and mentoring students on practical, real-world AI projects. I'm passionate about bridging complexity and impact.</p>
+      </div>
+      <div class="about-card reveal">
+        <div class="about-card-item">
+          <div class="about-card-dot"></div>
+          <div>
+            <div class="about-card-label">Location</div>
+            <div class="about-card-value">Giza, Egypt</div>
+          </div>
+        </div>
+        <div class="about-card-item">
+          <div class="about-card-dot"></div>
+          <div>
+            <div class="about-card-label">Degree</div>
+            <div class="about-card-value">B.Sc. Computer Science — AAST</div>
+          </div>
+        </div>
+        <div class="about-card-item">
+          <div class="about-card-dot"></div>
+          <div>
+            <div class="about-card-label">Role at Quantum AI</div>
+            <div class="about-card-value">President & Data Analysis Instructor</div>
+          </div>
+        </div>
+        <div class="about-card-item">
+          <div class="about-card-dot"></div>
+          <div>
+            <div class="about-card-label">Languages</div>
+            <div class="about-card-value">Arabic (Native) · English (Very Good)</div>
+          </div>
+        </div>
+        <div class="about-card-item">
+          <div class="about-card-dot"></div>
+          <div>
+            <div class="about-card-label">Certifications</div>
+            <div class="about-card-value">IBM Cloud Computing · NVIDIA Deep Learning</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">// technical skills</p>
+      <h2 class="section-title">What I work with</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">📊</div>
+        <div class="skill-card-title">Data & AI</div>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span>
+          <span class="tag">Scikit-learn</span><span class="tag">Matplotlib</span>
+          <span class="tag">Power BI</span><span class="tag">Tableau</span>
+          <span class="tag">Excel</span><span class="tag">SQL</span>
+          <span class="tag">Machine Learning</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">🌐</div>
+        <div class="skill-card-title">Web & Software</div>
+        <div class="tags">
+          <span class="tag">Flask</span><span class="tag">Node.js</span><span class="tag">React.js</span>
+          <span class="tag">JavaScript</span><span class="tag">TypeScript</span>
+          <span class="tag">HTML/CSS</span><span class="tag">MySQL</span>
+          <span class="tag">Java</span><span class="tag">C++</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">🛠</div>
+        <div class="skill-card-title">Tools & Platforms</div>
+        <div class="tags">
+          <span class="tag">Git/GitHub</span><span class="tag">Jupyter</span>
+          <span class="tag">Google Colab</span><span class="tag">VS Code</span>
+          <span class="tag">Cloud Computing</span><span class="tag">OpenGL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">// projects</p>
+      <h2 class="section-title">Things I've built</h2>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-icon data">📈</div>
+          <span class="project-tag">Data Analysis</span>
+        </div>
+        <div class="project-name">Sales Data Analysis Dashboard</div>
+        <div class="project-desc">Interactive Power BI dashboards to analyze KPIs and business performance metrics across sales data.</div>
+        <div class="project-footer">
+          <a href="https://github.com/Noo2r" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-icon data">🎓</div>
+          <span class="project-tag">Machine Learning</span>
+        </div>
+        <div class="project-name">Student Performance Prediction</div>
+        <div class="project-desc">ML model that classifies student grades based on academic and behavioral data using Python & Scikit-learn.</div>
+        <div class="project-footer">
+          <a href="https://github.com/Noo2r" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-icon web">🏦</div>
+          <span class="project-tag">Web Dev</span>
+        </div>
+        <div class="project-name">Bank System (Flask + MySQL)</div>
+        <div class="project-desc">Full-stack web app with Admin & Viewer roles, CRUD on 5 tables, and export to CSV, TXT, and PDF.</div>
+        <div class="project-footer">
+          <a href="https://github.com/Noo2r" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-icon ai">🤖</div>
+          <span class="project-tag">AI · TypeScript</span>
+        </div>
+        <div class="project-name">Connect-4 with AI</div>
+        <div class="project-desc">Web-based Connect-4 game using TypeScript with a Minimax algorithm for intelligent AI decision-making.</div>
+        <div class="project-footer">
+          <a href="https://github.com/Noo2r" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-icon data">📋</div>
+          <span class="project-tag">Excel</span>
+        </div>
+        <div class="project-name">Excel Data Cleaning & Visualization</div>
+        <div class="project-desc">Cleaned, analyzed, and visualized real-world datasets using Excel and Power Query for business insights.</div>
+        <div class="project-footer">
+          <a href="https://github.com/Noo2r" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-icon web">🎮</div>
+          <span class="project-tag">C++ · OpenGL</span>
+        </div>
+        <div class="project-name">C++ OpenGL Game Hub</div>
+        <div class="project-desc">Classic games — Pong, Flappy Bird, and more — developed with OpenGL graphics and smooth animations.</div>
+        <div class="project-footer">
+          <a href="https://github.com/Noo2r" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">// services</p>
+      <h2 class="section-title">What I can do for you</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-num">01</span>
+        <div class="service-title">Data Analysis & Dashboards</div>
+        <div class="service-desc">Interactive dashboards and deep-dive analysis using Power BI, Tableau, and Excel to surface insights that drive decisions.</div>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-num">02</span>
+        <div class="service-title">Machine Learning & Predictive Modeling</div>
+        <div class="service-desc">Building classification, regression, and predictive ML models using Python, Scikit-learn, and data pipelines.</div>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-num">03</span>
+        <div class="service-title">Web & Backend Development</div>
+        <div class="service-desc">Full-stack web applications using Flask, Node.js, React.js, MySQL, and REST APIs — from idea to deployment.</div>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-num">04</span>
+        <div class="service-title">Teaching & Technical Workshops</div>
+        <div class="service-desc">Delivering hands-on workshops on Python, data analysis, and AI for beginners through advanced learners.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">// experience</p>
+      <h2 class="section-title">Where I've worked</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Aug 2025 – Sep 2025</div>
+        <div class="timeline-role">Advanced Data Analysis Intern</div>
+        <div class="timeline-company">National Telecommunication Institute (NTI) — Remote</div>
+        <ul class="timeline-desc">
+          <li>Training on SQL, Excel, Power BI, Tableau, and Python</li>
+          <li>Data cleaning, EDA, statistical analysis, and predictive modeling</li>
+          <li>Built interactive dashboards and applied machine learning basics</li>
+        </ul>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Aug 2025 – Sep 2025</div>
+        <div class="timeline-role">AI & Software Engineering Intern</div>
+        <div class="timeline-company">BEDO Innovating Education — 6th of October, Egypt</div>
+        <ul class="timeline-desc">
+          <li>Practical training in software development and AI concepts</li>
+          <li>Worked on real-world projects applying AI and software engineering processes</li>
+        </ul>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Jul 2025 – Aug 2025</div>
+        <div class="timeline-role">Information Technology Developer Intern</div>
+        <div class="timeline-company">Arab International Bank (AIB) — Giza, Egypt</div>
+        <ul class="timeline-desc">
+          <li>Maintained databases, built internal tools, and supported digital banking solutions</li>
+          <li>Hands-on with Python, HTML, CSS, JavaScript, MySQL, Flask, and Cloud Computing</li>
+        </ul>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Jul 2024 – Sep 2024</div>
+        <div class="timeline-role">Instructor</div>
+        <div class="timeline-company">Road Mentors — Cairo, Egypt</div>
+        <ul class="timeline-desc">
+          <li>Conducted programming course for children aged 8–16, teaching Scratch and Python</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrapper reveal">
+      <div class="contact-left">
+        <p class="section-label">// contact</p>
+        <h2>Let's work<br><em style="font-family:'DM Serif Display',serif; font-style:italic; color:var(--accent)">together</em></h2>
+        <p style="margin-top:1rem;">Open to freelance projects, internships, collaborations, and full-time opportunities. Feel free to reach out!</p>
+      </div>
+      <div class="contact-items">
+        <a href="tel:+201146710399" class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value">+201146710399</div>
+          </div>
+        </a>
+        <a href="mailto:noreldenahmed21@gmail.com" class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">noreldenahmed21@gmail.com</div>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/nour-eldin-ahmed1" target="_blank" class="contact-item">
+          <div class="contact-icon">💼</div>
+          <div>
+            <div class="contact-label">LinkedIn</div>
+            <div class="contact-value">nour-eldin-ahmed1</div>
+          </div>
+        </a>
+        <a href="https://github.com/Noo2r" target="_blank" class="contact-item">
+          <div class="contact-icon">🐙</div>
+          <div>
+            <div class="contact-label">GitHub</div>
+            <div class="contact-value">github.com/Noo2r</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Nour Eldin</span>
+  <p>© 2025 Nour Eldin Ahmed Sadek · AI & Data Science Engineer</p>
+  <p style="font-family:'JetBrains Mono',monospace; font-size:.7rem;">Giza, Egypt 🇪🇬</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
